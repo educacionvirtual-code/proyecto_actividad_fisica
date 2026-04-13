@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto de Implementación | Magíster</title>
+    <!-- Tailwind CSS para estilos rápidos y modernos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Animaciones personalizadas */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .tab-active {
+            border-bottom: 4px solid #d97706; /* text-amber-600 */
+            color: #d97706;
+            background-color: #fffbeb; /* bg-amber-50 */
+        }
+        .accordion-content {
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-project-diagram text-amber-600 text-2xl mr-3"></i>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 hidden sm:block">Magíster en Actividad Física</span>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 sm:hidden">MAF</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" onclick="changeView('inicio', event)" class="text-slate-600 hover:text-amber-600 transition">Inicio</a>
+                    <a href="#presentacion" onclick="changeView('presentacion', event)" class="text-slate-600 hover:text-amber-600 transition">Presentación</a>
+                    <a href="#resultados" onclick="changeView('resultados', event)" class="text-slate-600 hover:text-amber-600 transition">Resultados de Aprendizaje</a>
+                    <a href="#evaluacion" onclick="changeView('evaluacion', event)" class="text-slate-600 hover:text-amber-600 transition">Evaluación</a>
+                </div>
+                <!-- Menú Móvil Botón -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-amber-600 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <a href="#inicio" onclick="changeView('inicio', event)" class="block px-4 py-3 text-slate-600 hover:bg-amber-50 hover:text-amber-600">Inicio</a>
+            <a href="#presentacion" onclick="changeView('presentacion', event)" class="block px-4 py-3 text-slate-600 hover:bg-amber-50 hover:text-amber-600">Presentación</a>
+            <a href="#resultados" onclick="changeView('resultados', event)" class="block px-4 py-3 text-slate-600 hover:bg-amber-50 hover:text-amber-600">Resultados de Aprendizaje</a>
+            <a href="#evaluacion" onclick="changeView('evaluacion', event)" class="block px-4 py-3 text-slate-600 hover:bg-amber-50 hover:text-amber-600">Evaluación</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Inicio) -->
+    <section id="inicio" class="view-section min-h-screen flex flex-col justify-center pt-24 pb-12 bg-gradient-to-br from-slate-900 to-amber-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
+            <span class="text-amber-300 font-semibold tracking-wider uppercase text-sm mb-4 block">Asignatura de Especialidad • 11 SCT • 297 Horas</span>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
+                Proyecto de Implementación de Actividad Física
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-10">
+                Gestiona, lidera y evalúa proyectos de intervención basados en evidencia, con un enfoque multidisciplinario para impactar positivamente en la calidad de vida de las comunidades.
+            </p>
+            <a href="#presentacion" onclick="changeView('presentacion', event)" class="inline-block bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:-translate-y-1">
+                Comenzar <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Sección de Presentación y Objetivos -->
+    <section id="presentacion" class="view-section hidden min-h-screen pt-24 pb-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div class="fade-in">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6 border-b-4 border-amber-600 inline-block pb-2">Presentación de la Asignatura</h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed text-lg">
+                        La implementación de programas se ha convertido en un pilar fundamental en aquellas áreas donde la actividad física ha demostrado ser beneficiosa para el desarrollo humano. El correcto análisis de un grupo permite identificar situaciones problema, obteniendo los antecedentes necesarios para planificar, orientar acciones, aplicar intervenciones y valorar rigurosamente sus resultados.
+                    </p>
+                    <div class="bg-amber-50 border-l-4 border-amber-600 p-5 rounded-r-lg shadow-sm mb-6">
+                        <h4 class="font-bold text-amber-800 flex items-center text-lg"><i class="fa-solid fa-bullseye mr-2"></i> Competencia del Perfil de Egreso</h4>
+                        <p class="text-base text-amber-900 mt-2">
+                            Gestiona proyectos de implementación de programas de actividad física con un enfoque multidisciplinario y colaborativo en diferentes contextos, para contribuir en el aumento y la calidad de la práctica de actividad física a lo largo de la vida.
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 fade-in">
+                    <!-- Tarjetas de resumen -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-100 text-center hover:shadow-lg transition">
+                        <i class="fa-solid fa-magnifying-glass-chart text-4xl text-blue-500 mb-4"></i>
+                        <h3 class="font-bold text-slate-800">Diagnóstico</h3>
+                        <p class="text-sm text-slate-500 mt-2">Identificación de fortalezas, debilidades y situaciones problema.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-100 text-center hover:shadow-lg transition">
+                        <i class="fa-solid fa-list-check text-4xl text-amber-500 mb-4"></i>
+                        <h3 class="font-bold text-slate-800">Planificación</h3>
+                        <p class="text-sm text-slate-500 mt-2">Diseño y estructuración metodológica de la intervención.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-100 text-center hover:shadow-lg transition">
+                        <i class="fa-solid fa-users-gear text-4xl text-teal-500 mb-4"></i>
+                        <h3 class="font-bold text-slate-800">Liderazgo</h3>
+                        <p class="text-sm text-slate-500 mt-2">Gestión y ejecución colaborativa en terreno.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-100 text-center hover:shadow-lg transition">
+                        <i class="fa-solid fa-chart-pie text-4xl text-indigo-500 mb-4"></i>
+                        <h3 class="font-bold text-slate-800">Evaluación</h3>
+                        <p class="text-sm text-slate-500 mt-2">Medición de impacto y análisis de variables objetivas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido de lectura extendida (200 palabras) -->
+            <div class="mt-12 fade-in bg-slate-50 p-8 rounded-2xl border border-slate-200">
+                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center"><i class="fa-solid fa-lightbulb text-amber-600 mr-3"></i>Traduciendo la Ciencia en Impacto Real</h3>
+                <div class="text-slate-600 leading-relaxed space-y-4 text-justify">
+                    <p>
+                        La formulación e implementación de proyectos constituye el puente definitivo entre el conocimiento fisiológico y biomecánico avanzado y su aplicación tangible en la sociedad. En el transcurso de este magíster, se ha estudiado cómo el movimiento humano impacta desde la neuroplasticidad hasta la mitigación de patologías crónicas. Sin embargo, poseer el conocimiento científico es estéril si no se cuenta con las habilidades gerenciales y metodológicas para orquestar intervenciones sistemáticas a nivel poblacional o clínico. Este curso de 11 créditos asume el desafío de formar líderes capaces de transformar la teoría en programas operativos viables, costeables y sostenibles.
+                    </p>
+                    <p>
+                        El eje central de esta asignatura radica en el paradigma de que todo proyecto exitoso comienza con un diagnóstico situacional preciso. No basta con prescribir ejercicio; es mandatorio identificar previamente las barreras psicosociales, las limitaciones de infraestructura y la cultura del grupo objetivo. Aprenderemos a estructurar marcos lógicos, definir indicadores de logro irrefutables y gestionar recursos en contextos que demandan un enfoque inherentemente multidisciplinario. En definitiva, esta fase del currículo prepara al egresado para abandonar la pasividad académica, dotándolo de las herramientas de gestión necesarias para posicionarse como un agente de cambio proactivo y colaborativo en el ámbito de la salud pública y el desarrollo humano.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Interactiva: Resultados de Aprendizaje -->
+    <section id="resultados" class="view-section hidden min-h-screen pt-24 pb-16 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 fade-in">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-4 border-amber-600 inline-block pb-2">Ruta de Aprendizaje</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-lg mt-4">Navega por los Resultados de Aprendizaje (RDA) para descubrir las competencias analíticas, operativas y comunicacionales que dominarás.</p>
+            </div>
+
+            <!-- Navegación de Pestañas (3 Módulos) -->
+            <div class="flex flex-wrap justify-center mb-8 border-b border-slate-300 fade-in">
+                <button onclick="showTab('rda1')" id="btn-rda1" class="tab-btn tab-active px-6 py-4 font-semibold text-slate-600 hover:text-amber-600 transition-colors focus:outline-none rounded-t-lg">
+                    <i class="fa-solid fa-list-check mr-2"></i>RDA 1: Implementación
+                </button>
+                <button onclick="showTab('rda2')" id="btn-rda2" class="tab-btn px-6 py-4 font-semibold text-slate-600 hover:text-amber-600 transition-colors focus:outline-none rounded-t-lg">
+                    <i class="fa-solid fa-chart-line mr-2"></i>RDA 2: Medición y Efectos
+                </button>
+                <button onclick="showTab('rda3')" id="btn-rda3" class="tab-btn px-6 py-4 font-semibold text-slate-600 hover:text-amber-600 transition-colors focus:outline-none rounded-t-lg">
+                    <i class="fa-solid fa-bullhorn mr-2"></i>RDA 3: Comunicación
+                </button>
+            </div>
+
+            <!-- Contenidos de las Pestañas -->
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-10 min-h-[350px] fade-in">
+                
+                <!-- Pestaña 1: RDA 1 -->
+                <div id="rda1" class="tab-content">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-amber-100 p-4 rounded-full mr-4">
+                            <i class="fa-solid fa-list-check text-3xl text-amber-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">Diseño y Liderazgo</h3>
+                            <p class="text-slate-500 text-sm mt-1">Analiza la implementación de un proyecto de actividad física en un determinado grupo de personas.</p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6 mt-8">
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-blue-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Conceptual</h4>
+                            <p class="text-sm text-slate-600">Describe las principales acciones de un proyecto de actividad física.</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-amber-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Procedimental</h4>
+                            <p class="text-sm text-slate-600">Aplica un proyecto de intervención en actividad física de forma estructurada.</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-emerald-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Actitudinal</h4>
+                            <p class="text-sm text-slate-600">Asume y lidera el proyecto de implementación con iniciativa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pestaña 2: RDA 2 -->
+                <div id="rda2" class="tab-content hidden">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-teal-100 p-4 rounded-full mr-4">
+                            <i class="fa-solid fa-chart-line text-3xl text-teal-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">Medición de Impacto</h3>
+                            <p class="text-slate-500 text-sm mt-1">Evalúa el efecto de un proyecto de actividad física en las diferentes variables planteadas de acuerdo al grupo intervenido.</p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6 mt-8">
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-blue-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Conceptual</h4>
+                            <p class="text-sm text-slate-600">Comprende en profundidad los resultados obtenidos tras la implementación.</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-amber-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Procedimental</h4>
+                            <p class="text-sm text-slate-600">Mide y cuantifica objetivamente las variables incorporadas en el proyecto original.</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-emerald-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Actitudinal</h4>
+                            <p class="text-sm text-slate-600">Gestiona con rigor científico la evaluación y recolección de los datos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pestaña 3: RDA 3 -->
+                <div id="rda3" class="tab-content hidden">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-indigo-100 p-4 rounded-full mr-4">
+                            <i class="fa-solid fa-bullhorn text-3xl text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">Divulgación y Proyección</h3>
+                            <p class="text-slate-500 text-sm mt-1">Comunica eficazmente los resultados obtenidos en la implementación del proyecto de actividad física.</p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6 mt-8">
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-blue-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Conceptual</h4>
+                            <p class="text-sm text-slate-600">Interpreta analíticamente los resultados empíricos del proyecto.</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-amber-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Procedimental</h4>
+                            <p class="text-sm text-slate-600">Informa, presenta y defiende los resultados obtenidos y la metodología empleada.</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-emerald-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Actitudinal</h4>
+                            <p class="text-sm text-slate-600">Reflexiona autocríticamente sobre la ejecución y las proyecciones futuras.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido de lectura extendida (200 palabras) -->
+            <div class="mt-8 fade-in bg-white p-8 rounded-2xl shadow-md border border-slate-100">
+                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center"><i class="fa-solid fa-network-wired text-amber-600 mr-3"></i>Ciclo de Vida del Proyecto: De la Idea a la Evidencia</h3>
+                <div class="text-slate-600 leading-relaxed space-y-4 text-justify">
+                    <p>
+                        La progresión sistemática a través de estos tres Resultados de Aprendizaje refleja el ciclo de vida real de cualquier intervención sociosanitaria o deportiva de alto nivel. Comienza con la estructuración logística (RDA 1), donde el estudiante debe asumir un rol de liderazgo, coordinando personas, tiempos y recursos bajo el marco de una metodología estricta. El salto cualitativo hacia la excelencia profesional ocurre en la fase de control y monitoreo (RDA 2). En la actualidad, el paradigma exige que las intervenciones estén "basadas en la evidencia"; sin embargo, el magíster da un paso más allá al requerir que el egresado genere su propia evidencia empírica in situ, midiendo de forma objetiva las variables establecidas inicialmente para comprobar la eficacia de su intervención.
+                    </p>
+                    <p>
+                        Finalmente, el proceso culmina con el escrutinio y la divulgación (RDA 3). Un proyecto con resultados excepcionales carece de valor si su líder no es capaz de interpretar los datos y comunicarlos de forma asertiva a diferentes audiencias (pares académicos, tomadores de decisiones o la comunidad intervenida). Esta capacidad de síntesis, sumada a la reflexión actitudinal sobre lo que funcionó y lo que falló, consolida el pensamiento crítico que diferencia a un ejecutor técnico de un Magíster capaz de liderar e innovar en el campo de la actividad física.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Metodología y Evaluación -->
+    <section id="evaluacion" class="view-section hidden min-h-screen pt-24 pb-16 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 fade-in">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-4 border-amber-600 inline-block pb-2">Metodología y Evaluación</h2>
+                <p class="text-slate-600 text-lg mt-4">Desglose de las estrategias de enseñanza, evaluación del proyecto y recursos bibliográficos.</p>
+            </div>
+
+            <!-- Acordeones -->
+            <div class="space-y-4 fade-in max-w-3xl mx-auto">
+                <!-- Acordeón 1 -->
+                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 focus:outline-none flex justify-between items-center transition">
+                        <span class="font-semibold text-slate-800 text-lg"><i class="fa-solid fa-chalkboard-user mr-3 text-amber-600"></i>Estrategias de Aprendizaje</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-white">
+                        <div class="px-6 py-4 text-slate-600 border-t border-slate-100">
+                            <ul class="list-disc list-inside space-y-2">
+                                <li>Estructuración y organización de proyectos.</li>
+                                <li>Identificación de limitaciones (diagnóstico) y fortalezas formativas.</li>
+                                <li>Resolución de problemas mediante análisis general de resultados.</li>
+                                <li>Repetición consciente de contenidos y reporte de avances.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acordeón 2 -->
+                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 focus:outline-none flex justify-between items-center transition">
+                        <span class="font-semibold text-slate-800 text-lg"><i class="fa-solid fa-clipboard-check mr-3 text-amber-600"></i>Ponderaciones de Evaluación</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-white">
+                        <div class="px-6 py-4 text-slate-600 border-t border-slate-100">
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center border-b pb-2">
+                                    <span>Mapa Conceptual (Fortalezas y Debilidades) (RDA 1)</span>
+                                    <span class="font-bold text-amber-700">20%</span>
+                                </div>
+                                <div class="flex justify-between items-center border-b pb-2">
+                                    <span>Presentación de Estrategias de Análisis de Datos (RDA 2)</span>
+                                    <span class="font-bold text-amber-700">20%</span>
+                                </div>
+                                <div class="flex justify-between items-center border-b pb-2">
+                                    <span>Presentación Oral del Proyecto y Aplicaciones (RDA 3)</span>
+                                    <span class="font-bold text-amber-700 text-xl">50%</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span>Autoevaluación de Desempeño</span>
+                                    <span class="font-bold text-amber-700">10%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acordeón 3 -->
+                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 focus:outline-none flex justify-between items-center transition">
+                        <span class="font-semibold text-slate-800 text-lg"><i class="fa-solid fa-book mr-3 text-amber-600"></i>Bibliografía Sugerida</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-white">
+                        <div class="px-6 py-4 text-sm text-slate-600 border-t border-slate-100">
+                            <ul class="space-y-3">
+                                <li><strong>Básica:</strong> Mondragón Puerto, D. (2017). <em>Formulación y evaluación de proyectos</em>.</li>
+                                <li><strong>Básica:</strong> Sánchez, N. (2007). <em>El marco lógico. Metodología para la planificación, seguimiento y evaluación de proyectos</em>. Visión gerencial.</li>
+                                <li><strong>Básica:</strong> Heinemann, K. (2007). <em>Introducción a la metodología de la investigación empírica en las ciencias del deporte</em>. Paidotribo.</li>
+                                <li><strong>Complementaria:</strong> Balcells, M., Foguet, O., & Argilaga, M. (2013). <em>Métodos mixtos en la investigación de las ciencias de la actividad física</em>.</li>
+                                <li><strong>Complementaria:</strong> García-Pacheco, Á., & Hernández-Pozo, M. (2011). <em>Programas de intervención para mejorar los niveles de actividad física...</em></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido de lectura extendida (200 palabras) -->
+            <div class="mt-12 fade-in bg-slate-900 text-slate-300 p-8 rounded-2xl shadow-lg border border-slate-800">
+                <h3 class="text-xl font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-scale-balanced text-amber-400 mr-3"></i>Hito Evaluativo y Defensa Profesional</h3>
+                <div class="leading-relaxed space-y-4 text-justify">
+                    <p>
+                        A diferencia de las asignaturas puramente teóricas, la rúbrica de evaluación de este curso está calibrada para medir la capacidad ejecutiva y analítica del estudiante frente a problemas del mundo real. La evaluación inicial requiere el uso de herramientas de diagnóstico situacional (mapeo de fortalezas y debilidades, 20%), obligando a realizar un reconocimiento crítico del entorno de intervención. Posteriormente, la exigencia se eleva hacia la competencia analítica, donde el estudiante debe demostrar rigor científico al proponer estrategias de análisis de datos (20%) que garanticen la fiabilidad de las métricas que utilizará para medir el éxito de su programa.
+                    </p>
+                    <p>
+                        No obstante, el núcleo neurálgico de la evaluación recae en la Presentación Oral Final, que ostenta un peso mayoritario del 50%. Esta distribución no es casual; constituye un hito de defensa profesional. El egresado debe posicionarse frente a una comisión académica para articular, defender y comunicar eficazmente todo el ciclo del proyecto: desde el diagnóstico, pasando por los resultados estadísticos o cualitativos recabados, hasta culminar en sugerencias de aplicación práctica y escalabilidad institucional. Al sumar el 10% de autoevaluación reflexiva, el modelo certifica que el profesional cuenta con la madurez intelectual y técnica para liderar proyectos con alto impacto social.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <i class="fa-solid fa-graduation-cap text-3xl mb-4 text-slate-500"></i>
+            <p class="mb-2 font-bold text-slate-300">Docentes Responsables: H. Carrasco, S. Fernández, T. Reyes, E. Arriaza</p>
+            <p class="text-sm mb-1">Programa de Magíster en Actividad Física</p>
+            <p class="text-sm">Asignatura: Proyecto de implementación de actividad física</p>
+            <p class="text-xs mt-6 text-slate-600">Desarrollado de forma interactiva - Formato SPA</p>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        // 1. Lógica para el Menú Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 2. Lógica para las Pestañas (Tabs)
+        function showTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('tab-active'));
+
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).classList.add('tab-active');
+        }
+
+        // 3. Lógica para los Acordeones
+        const accordions = document.querySelectorAll('.accordion-btn');
+
+        accordions.forEach(acc => {
+            acc.addEventListener('click', function() {
+                const icon = this.querySelector('.fa-chevron-down');
+                icon.style.transform = icon.style.transform === 'rotate(180deg)' ? 'rotate(0deg)' : 'rotate(180deg)';
+
+                const content = this.nextElementSibling;
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                }
+            });
+        });
+
+        // 4. Lógica de Vistas (SPA - Single Page Application)
+        function changeView(viewId, event) {
+            if (event) event.preventDefault();
+
+            // Ocultar todas las secciones principales
+            document.querySelectorAll('.view-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+
+            // Mostrar la sección seleccionada
+            const target = document.getElementById(viewId);
+            if (target) {
+                target.classList.remove('hidden');
+                
+                // Reiniciar animaciones CSS para la vista activa
+                target.querySelectorAll('.fade-in').forEach(el => {
+                    el.style.animation = 'none';
+                    void el.offsetWidth; // Forzar reflow
+                    el.style.animation = null;
+                });
+            }
+
+            // Actualizar URL sin recargar la página
+            if (history.pushState) {
+                history.pushState(null, null, '#' + viewId);
+            } else {
+                location.hash = '#' + viewId;
+            }
+
+            // Cerrar menú móvil si está abierto
+            document.getElementById('mobile-menu').classList.add('hidden');
+            
+            // Ir al inicio de la pantalla
+            window.scrollTo(0, 0);
+        }
+
+        // Inicializar la vista al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash && document.getElementById(hash) && document.getElementById(hash).classList.contains('view-section')) {
+                changeView(hash);
+            } else {
+                changeView('inicio');
+            }
+        });
+
+        // Manejar navegación con botones Atrás/Adelante del navegador
+        window.addEventListener('popstate', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash && document.getElementById(hash) && document.getElementById(hash).classList.contains('view-section')) {
+                changeView(hash);
+            } else {
+                changeView('inicio');
+            }
+        });
+    </script>
+</body>
+</html>
